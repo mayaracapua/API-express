@@ -10,9 +10,9 @@ const usuarios = [
 ]
 
 const produtos = [
-    { id: 1, nome: "Tablet" },
-    { id: 2, nome: "Mouse" },
-    { id: 3, nome: "Teclado" }
+    { id: 1, nome: "Tablet", categoria: "informática" },
+    { id: 2, nome: "Mouse", categoria: "informática" },
+    { id: 3, nome: "Teclado", categoria: "informática" }
 ]
 
 app.get('/', (req, res) => {
@@ -47,7 +47,7 @@ app.get('/usuario/:id', (req, res) => {
     res.status(200).json(usuario);
 });
 
-// Nova rota 
+// Nova rota
 app.get('/produtos/:id', (req, res) => {
     const id = req.params.id;
 
@@ -60,6 +60,17 @@ app.get('/produtos/:id', (req, res) => {
     }
 
     res.status(200).json(produto);
+});
+
+// Nova rota- Query String categoria
+app.get('/produtos', (req, res) => {
+    const categoria = req.query.categoria;
+
+    const produtosFiltrados = produtos.filter(
+        p => p.categoria === categoria
+    );
+
+    res.status(200).json(produtosFiltrados);
 });
 
 app.listen(PORT, () => {
